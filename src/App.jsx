@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-import heroImg        from './assets/hero.png'
+import heroImg        from './assets/hero.webp'
 import linhaEstesiaImg from './assets/LINHA ESTESIA.png'
 import logoSvg       from './assets/indusparquet.svg'
 import imagem1      from './assets/imagem1.jpg'
@@ -11,6 +11,8 @@ import ritmoImg      from './assets/RITMO.png'
 import percepcaoImg  from './assets/PERCEPCAO.png'
 import integracaoImg from './assets/INTEGRACAO.png'
 import apoioBg      from './assets/apoio-bg.jpg'
+import compA      from './assets/COMPOSIÇÃO A.jpeg'
+import compC      from './assets/COMPOSIÇÃO C.jpeg'
 
 function useInView(threshold = 0.15) {
   const ref = useRef(null)
@@ -69,8 +71,7 @@ export default function App() {
           <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
             <li><a href="#manifesto" onClick={() => setMenuOpen(false)}>Manifesto</a></li>
             <li><a href="#collab"    onClick={() => setMenuOpen(false)}>Collab</a></li>
-            <li><a href="#projeto"   onClick={() => setMenuOpen(false)}>O Projeto</a></li>
-            <li><a href="#contato"   onClick={() => setMenuOpen(false)} className="nav-cta">Contato</a></li>
+            <li><a href="#projeto"   onClick={() => setMenuOpen(false)} className="nav-cta">O Projeto</a></li>
           </ul>
         </div>
       </nav>
@@ -221,7 +222,7 @@ export default function App() {
       <section id="collab" className="collab">
         <div className="collab-grid">
           <div className="collab-visual">
-            <img src={imagem1} alt="Ambiente com piso Estesia — Collab Felipe Caboclo" loading="lazy" />
+            <img src={compA} alt="Ambiente com piso Estesia — Collab Felipe Caboclo" loading="lazy" />
           </div>
           <div className="collab-text">
             <FadeIn>
@@ -250,26 +251,22 @@ export default function App() {
       {/* SEÇÃO 7+8 — SOBRE / CTA FINAL */}
       <section className="about-cta">
         <div className="about-cta-bg">
-          <img src={apoioBg} alt="" aria-hidden="true" />
+          <img src={compC} alt="" aria-hidden="true" />
         </div>
         <div className="about-cta-overlay" />
         <div className="about-cta-inner container">
           <FadeIn>
             <span className="about-label">Indusparquet</span>
             <h2 className="about-title">
-              A madeira como gesto.<br />
-              A natureza como linguagem.<br />
-              A brasilidade como assinatura.
+              A madeira como <em>gesto.</em><br />
+              A natureza como <em>linguagem.</em><br />
+              A brasilidade como <em>assinatura.</em>
             </h2>
             <p className="about-quote">
-              "A Linha Estesia carrega a assinatura Indusparquet:
+              A Linha Estesia carrega a assinatura Indusparquet:
               excelência técnica, respeito à natureza
-              e um olhar sensível para o jeito de criar."
+              e um olhar sensível para o jeito de criar.
             </p>
-            <div className="about-btns">
-              <a href="#manifesto" className="btn btn-white">Explorar a Linha Estesia</a>
-              <a href="mailto:contato@indusparquet.com.br" className="btn btn-outline-white">Falar com um representante</a>
-            </div>
           </FadeIn>
         </div>
       </section>
