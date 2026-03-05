@@ -2,22 +2,26 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ebano: #1A1410;
-  --areia: #C9A97A;
-  --cru: #F2EDE6;
-  --terra: #6B4C2A;
-  --branco: #FAF8F5;
+  --navy:       #003057;
+  --navy-mid:   #00457d;
+  --navy-light: #005aa3;
+  --navy-deep:  #001222;
 
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --white:      #ffffff;
+  --off-white:  #f7f6f4;
+  --light:      #edf0f4;
+  --body-text:  #1c2535;
+  --muted:      #556070;
+
+  --font: 'tradegothic_std', sans-serif;
 }
 
 html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  background: var(--branco);
-  color: var(--ebano);
-  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--body-text);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
