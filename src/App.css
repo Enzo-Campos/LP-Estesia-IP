@@ -116,7 +116,7 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-radius: 50px;
+  border-radius: 15px;
   box-shadow: 0 2px 24px rgba(0, 18, 34, 0.09), 0 0 0 1px rgba(0, 48, 87, 0.07);
   transition: box-shadow 0.3s;
 }
@@ -213,9 +213,9 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(to top,
-      rgb(0, 13, 24) 0%,
-      rgba(0, 48, 87, 0.514) 45%,
-      rgba(0, 18, 34, 0.082) 100%);
+      rgb(0, 48, 87) 100%,
+      rgb(0, 48, 87) 100%,
+      rgb(0, 48, 87) 100%);
 }
 
 .hero-content {
@@ -342,10 +342,10 @@
 }
 
 .manifesto-line {
-  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
   font-weight: 300;
-  line-height: 1.18;
-  color: rgba(1, 60, 109, 0.849);
+  line-height: 1;
+  color: #003057;
   letter-spacing: -0.01em;
   margin: 0;
 }
@@ -1020,7 +1020,7 @@
 
   .footer-inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     padding: 3rem 2rem;
   }
   .footer-socials { gap: 1.5rem; }

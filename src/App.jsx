@@ -6,10 +6,10 @@ import linhaEstesiaImg from './assets/LINHA ESTESIA.png'
 import logoSvg from './assets/indusparquet.svg'
 import imagem1 from './assets/imagem1.png'
 import imagem3 from './assets/imagem3.png'
-import memoriaImg from './assets/MEMORIA.png'
-import ritmoImg from './assets/RITMO.png'
-import percepcaoImg from './assets/PERCEPCAO.png'
-import integracaoImg from './assets/INTEGRACAO.png'
+import memoriaImg from './assets/floresta.jpg'
+import ritmoImg from './assets/toco.jpg'
+import percepcaoImg from './assets/tronco.jpg'
+import integracaoImg from './assets/tesoura.jpg'
 import apoioBg from './assets/apoio-bg.jpg'
 import compA from './assets/COMPOSIÇÃO A.jpeg'
 import compB from './assets/COMPOSIÇÃO B.jpeg'
@@ -143,10 +143,10 @@ export default function App() {
       {/* PANELS 
       <div className="panels">
         {[
-          { img: memoriaImg,    label: 'Memória'    },
-          { img: ritmoImg,      label: 'Ritmo'      },
-          { img: percepcaoImg,  label: 'Percepção'  },
-          { img: integracaoImg, label: 'Integração' },
+          { img: memoriaImg,    label: 'Origem'    },
+          { img: ritmoImg,      label: 'Memória'      },
+          { img: percepcaoImg,  label: 'Nuance'  },
+          { img: integracaoImg, label: 'Exclusividade' },
         ].map(({ img, label }) => (
           <div className="panel" key={label}>
             <div className="panel-bg" style={{ backgroundImage: `url(${img})` }} />
@@ -256,7 +256,7 @@ export default function App() {
           </FadeIn>
           <FadeIn delay={100}>
             <p className="conceito-intro">
-              A Linha Estesia é a celebração do design como experiência sensorial. É o momento em que a madeira deixa de ocupar o espaço, e passa a defini-lo. E é dentro desse território de criação que nasceram as collabs. Artistas, arquitetos e criadores que expandem o diálogo da madeira com o mundo.
+              Inspirado nas texturas e nos movimentos da natureza brasileira, o ripado transforma a irregularidade das cascas das árvores em linguagem arquitetônica. Variações de alturas e espaçamentos criam jogos de luz e sombra que revelam uma superfície orgânica e contemporânea, onde técnica, matéria e sensibilidade autoral se encontram.
             </p>
           </FadeIn>
         </div>
