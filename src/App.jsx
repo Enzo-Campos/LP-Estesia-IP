@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-import heroImg        from './assets/hero.webp'
+import heroImg from './assets/hero.webp'
 import linhaEstesiaImg from './assets/LINHA ESTESIA.png'
-import logoSvg       from './assets/indusparquet.svg'
-import imagem1      from './assets/imagem1.jpg'
-import imagem3      from './assets/imagem3.png'
-import memoriaImg    from './assets/MEMORIA.png'
-import ritmoImg      from './assets/RITMO.png'
-import percepcaoImg  from './assets/PERCEPCAO.png'
+import logoSvg from './assets/indusparquet.svg'
+import imagem1 from './assets/imagem1.png'
+import imagem3 from './assets/imagem3.png'
+import memoriaImg from './assets/MEMORIA.png'
+import ritmoImg from './assets/RITMO.png'
+import percepcaoImg from './assets/PERCEPCAO.png'
 import integracaoImg from './assets/INTEGRACAO.png'
-import apoioBg      from './assets/apoio-bg.jpg'
-import compA      from './assets/COMPOSIÇÃO A.jpeg'
-import compC      from './assets/COMPOSIÇÃO C.jpeg'
+import apoioBg from './assets/apoio-bg.jpg'
+import compA from './assets/COMPOSIÇÃO A.jpeg'
+import compB from './assets/COMPOSIÇÃO B.jpeg'
+import compC from './assets/COMPOSIÇÃO C.jpeg'
+import estesia from './assets/estesia.jpeg'
 
 function useInView(threshold = 0.15) {
   const ref = useRef(null)
@@ -30,6 +32,13 @@ function useInView(threshold = 0.15) {
   return [ref, inView]
 }
 
+const GALLERY = [
+  { img: compA, caption: 'Madeira como gesto autoral.' },
+  { img: compB, caption: 'Ritmo natural em cada fibra.' },
+  { img: compC, caption: 'Brasilidade impressa na textura.' },
+]
+
+
 function FadeIn({ children, delay = 0, className = '' }) {
   const [ref, inView] = useInView()
   return (
@@ -44,8 +53,9 @@ function FadeIn({ children, delay = 0, className = '' }) {
 }
 
 export default function App() {
-  const [menuOpen, setMenuOpen]   = useState(false)
-  const [scrolled, setScrolled]   = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeGallery, setActiveGallery] = useState(0)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -64,14 +74,16 @@ export default function App() {
       {/* NAV */}
       <nav className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
         <div className="nav-inner">
-          <img src={logoSvg} alt="Indusparquet" className="nav-logo" />
+          <a href="https://grupoindusparquet.com.br/" target="_blank" rel="noopener noreferrer">
+            <img src={logoSvg} alt="Indusparquet" className="nav-logo" />
+          </a>
           <button className="nav-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
             <span /><span /><span />
           </button>
           <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
             <li><a href="#manifesto" onClick={() => setMenuOpen(false)}>Manifesto</a></li>
-            <li><a href="#collab"    onClick={() => setMenuOpen(false)}>Collab</a></li>
-            <li><a href="#projeto"   onClick={() => setMenuOpen(false)} className="nav-cta">O Projeto</a></li>
+            <li><a href="#projeto" onClick={() => setMenuOpen(false)}>O Projeto</a></li>
+            <li><a href="#collab" onClick={() => setMenuOpen(false)} className="nav-cta">Collab</a></li>
           </ul>
         </div>
       </nav>
@@ -82,14 +94,13 @@ export default function App() {
         <div className="hero-overlay" />
         <div className="hero-content container">
           <FadeIn delay={100}>
-            <p className="hero-eyebrow">by Indusparquet</p>
           </FadeIn>
           <FadeIn delay={260}>
             <img src={linhaEstesiaImg} alt="Linha Estesia" className="hero-title-img" />
           </FadeIn>
           <FadeIn delay={460}>
             <p className="hero-subtitle">
-              Quando o piso deixa de ser superfície<br />
+              Quando a madeira deixa de ser superfície<br />
               e passa a ser linguagem sensorial.
             </p>
           </FadeIn>
@@ -122,14 +133,14 @@ export default function App() {
             </FadeIn>
             <FadeIn delay={540}>
               <p className="manifesto-footnote">
-                A Linha Estesia by IP nasce desse princípio.
+                A Linha Estesia nasce desse princípio.
               </p>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* PANELS */}
+      {/* PANELS 
       <div className="panels">
         {[
           { img: memoriaImg,    label: 'Memória'    },
@@ -144,7 +155,7 @@ export default function App() {
           </div>
         ))}
       </div>
-
+*/}
       {/* SEÇÃO 3 — O QUE É ESTESIA */}
       <section className="what-is">
         <div className="container what-is-grid">
@@ -153,8 +164,7 @@ export default function App() {
               <p className="what-is-eyebrow">O que é</p>
               <h2 className="section-title">
                 Estesia?<br />
-                <em>Percepção.</em><br />
-                Sensação.
+
               </h2>
             </FadeIn>
             <FadeIn delay={150}>
@@ -162,13 +172,13 @@ export default function App() {
                 Estesia é percepção antes da palavra.  É sensação. É a madeira atuando como elemento arquitetônico ativo, criando atmosfera, identidade e permanência.
               </p>
               <p className="body-text">
-                Nada é excessivo. Cada desenho tem intenção. 
+                Nada é excessivo. Cada desenho tem intenção.
                 Cada detalhe respeita a origem.
               </p>
             </FadeIn>
           </div>
           <FadeIn delay={200} className="what-is-image">
-            <img src={imagem3} alt="Piso Linha Estesia — detalhe do piso espinha de peixe" loading="lazy" />
+            <img src={imagem1} alt="Piso Linha Estesia — detalhe do piso espinha de peixe" loading="lazy" />
           </FadeIn>
         </div>
       </section>
@@ -222,7 +232,7 @@ export default function App() {
       <section id="collab" className="collab">
         <div className="collab-grid">
           <div className="collab-visual">
-            <img src={compA} alt="Ambiente com piso Estesia — Collab Felipe Caboclo" loading="lazy" />
+            <img src={estesia} alt="Ambiente com piso Estesia — Collab Felipe Caboclo" loading="lazy" />
           </div>
           <div className="collab-text">
             <FadeIn>
@@ -234,6 +244,47 @@ export default function App() {
               </p>
             </FadeIn>
           </div>
+        </div>
+      </section>
+
+      <section className="conceito container">
+        <div className="conceito-header">
+          <FadeIn>
+            <h2 className="section-title">
+              O conceito<br /> por trás da <br />criação.
+            </h2>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <p className="conceito-intro">
+              A Linha Estesia é a celebração do design como experiência sensorial. É o momento em que a madeira deixa de ocupar o espaço, e passa a defini-lo. E é dentro desse território de criação que nasceram as collabs. Artistas, arquitetos e criadores que expandem o diálogo da madeira com o mundo.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section className="gallery-split">
+        <div className="gallery-main">
+          <img
+            key={activeGallery}
+            src={GALLERY[activeGallery].img}
+            alt={GALLERY[activeGallery].caption}
+            className="gallery-main-img"
+          />
+          <div className="gallery-main-caption">
+            <span>{GALLERY[activeGallery].caption}</span>
+          </div>
+        </div>
+        <div className="gallery-previews">
+          {GALLERY.map((item, i) => i !== activeGallery && (
+            <div
+              key={i}
+              className="gallery-preview"
+              onClick={() => setActiveGallery(i)}
+            >
+              <img src={item.img} alt={item.caption} className="gallery-preview-img" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -270,6 +321,40 @@ export default function App() {
           </FadeIn>
         </div>
       </section>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="footer-inner">
+          <img src={logoSvg} alt="Indusparquet" className="footer-logo" />
+          <div className="footer-socials">
+            <a href="https://grupoindusparquet.com.br/" target="_blank" rel="noopener noreferrer" className="footer-social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Site</span>
+            </a>
+            <a href="https://www.instagram.com/grupoindusparquet/" target="_blank" rel="noopener noreferrer" className="footer-social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/grupoindusparquet/?locale=pt_BR" target="_blank" rel="noopener noreferrer" className="footer-social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>Desenvolvido por <a href="https://iblanco.com.br">Iblanco</a></span>
+        </div>
+      </footer>
     </div>
   )
 }
