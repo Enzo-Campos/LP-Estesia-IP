@@ -41,7 +41,6 @@
   font-size: 0.975rem;
   line-height: 1.85;
   color: var(--muted);
-  margin-bottom: 1.25rem;
   font-weight: 300;
 }
 
@@ -592,8 +591,6 @@
 }
 
 .what-is-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 6rem;
   align-items: center;
 }

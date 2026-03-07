@@ -177,9 +177,6 @@ export default function App() {
               </p>
             </FadeIn>
           </div>
-          <FadeIn delay={200} className="what-is-image">
-            <img src={imagem1} alt="Piso Linha Estesia — detalhe do piso espinha de peixe" loading="lazy" />
-          </FadeIn>
         </div>
       </section>
 
